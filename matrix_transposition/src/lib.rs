@@ -1,8 +1,8 @@
-struct Matrix((i32, i32), (i32, i32));
+// struct Matrix((i32, i32), (i32, i32));
 
 pub fn transpose(m: Matrix) -> Matrix {
     let Matrix(first_pair, second_pair) = m;
     let (a, b) = first_pair;
     let (c, d) = second_pair;
-    Matrix((a, c), (b, d))
+    return ((a, c), (b, d))
 }
