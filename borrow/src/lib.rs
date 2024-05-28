@@ -1,3 +1,3 @@
-pub fn str_len<S: AsRef<str>>(s: S)   -> usize {
-    s.as_ref().len()
+pub fn str_len(s: &str) -> usize {
+    s.len()
 }
