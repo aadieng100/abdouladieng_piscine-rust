@@ -8,7 +8,7 @@ pub fn initials(names: Vec<&str>) -> Vec<String> {
         for word in words {
             if let Some(first_char) = word.chars().next() {
                 initial.push(first_char);
-                initial.push(". ");
+                initial.push_str(". ")                
             }
         }
         result.push(initial.trim().to_string());
