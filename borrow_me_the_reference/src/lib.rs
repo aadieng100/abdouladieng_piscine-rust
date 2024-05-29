@@ -1,30 +1,20 @@
 pub fn delete_and_backspace(s: &mut String) {
+    let mut result: String = String::new();
     let mut index: usize = 0;
+    let mut step = 0;
     while index < s.len() {
-        match s.chars().nth(index) {
-            Some('-') => {
-                if index > 1 {
-                    s.remove(index-1);
-                    s.remove(index-1);
-                    index-=2
-                }
-            }
-            Some('+') => {
-                if index < s.len()-2 && s.chars().nth(index+1) != Some('+') {
-                    if index < 1 {
-                        index+=1;
-                        continue;
-                    }
-                    s.remove(index);
-                    s.remove(index);
-                    index-=2;
-                }else{
-                    index+=1;
-                }
-            }
-            _=> index+= 1,
+        if s[index..].starts_with('-') {
+            result.pop();
+        }else if s[index..].starts_with('+') {
+            step += 1;
+        }else{
+            index+=step;
+            step=0;
+            result.push(s.chars().nth(index).unwrap());
         }
+        index+=1
     }
+    *s = result;
 }
 
 pub fn do_operations(v: &mut Vec<String>) {
