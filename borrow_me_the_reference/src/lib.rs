@@ -10,7 +10,11 @@ pub fn delete_and_backspace(s: &mut String) {
                 }
             }
             Some('+') => {
-                if index < s.len()-2 && index > 1 && s.chars().nth(index+1) != Some('+') {
+                if index < s.len()-2 && s.chars().nth(index+1) != Some('+') {
+                    if (index < 1) {
+                        index+=1;
+                        continue;
+                    }
                     s.remove(index);
                     s.remove(index);
                     index-=2;
