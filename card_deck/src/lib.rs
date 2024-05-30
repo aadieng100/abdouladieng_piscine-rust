@@ -11,6 +11,8 @@ pub enum Suit {
     Club,
 }
 
+#[derive(Debug, PartialEq, Eq)]
+
 pub enum Rank {
     Ace,
     King,
@@ -65,6 +67,7 @@ impl Rank {
     }
 }
 
+#[derive(Debug, PartialEq, Eq)]
 pub struct Card {
     pub suit: Suit,
     pub rank: Rank,
