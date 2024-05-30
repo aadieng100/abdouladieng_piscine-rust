@@ -2,6 +2,8 @@ extern crate rand;
 
 use rand::Rng;
 
+#[derive(Debug, PartialEq, Eq)]
+
 pub enum Suit {
     Heart,
     Diamond,
