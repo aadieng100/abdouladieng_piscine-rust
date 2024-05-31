@@ -1,8 +1,9 @@
-use std::collectons::HashMap;
+use std::collections::HashMap;
+
 // pub fn bigger(h: HashMap<&str, i32>) -> i32 {
 //     let mut max = 0;
-//     for (key, val) in &h {
-//         if (val > max) {
+//     for (_, val) in h {
+//         if val > max {
 //             max = val;
 //         } 
 //     }
