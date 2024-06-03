@@ -12,8 +12,10 @@ pub fn fetch_data(server: Result<String, String>, security_level: Security) -> S
         Security::High => server.expect("ERROR: program stops"),
         Security::Medium => server.unwrap_or_else(|_| "WARNING: check the server".to_string()),
         Security::Low => {
-            let err = server.unwrap_err();
-            format!("Not found: {}", err)
+            match server {
+                Ok(url) => format!("{}", url),
+                Err(err) => format!("Not found: {}", err),
+            }   
         }
         Security::BlockServer => {
             if let Ok(url) = server {
