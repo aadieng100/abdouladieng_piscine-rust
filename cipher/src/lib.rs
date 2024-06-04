@@ -32,15 +32,11 @@ pub fn cipher(original: &str, ciphered: &str) -> Option<Result<bool, CipherError
 pub fn is_cypher(c1: char, c2: char) -> bool {
     if c1.is_ascii_alphabetic() && c2.is_ascii_alphabetic() {
         if c1.is_ascii_lowercase() {
-            if c2 != (b'z' - (c1.clone() as u8 - b'a')) as char {
-                return false;
-            }
-        }else if c1.is_ascii_uppercase() {
-            if c2 != (b'Z' - (c1.clone() as u8 - b'A')) as char {
-                return false;
-            }
+            return c2 == (b'z' - (c1 as u8 - b'a') as u8) as char;
+        } else if c1.is_ascii_uppercase() {
+            return c2 == (b'Z' - (c1 as u8 - b'A') as u8) as char;
         }
-    }else if c1 != c2 {
+    } else if c1 != c2 {
         return false;
     }
     true
