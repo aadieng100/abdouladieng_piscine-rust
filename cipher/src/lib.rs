@@ -13,6 +13,10 @@ impl CipherError {
     }
 }
 pub fn cipher(original: &str, ciphered: &str) -> Option<Result<bool, CipherError>> {
+    if original.is_empty() {
+        return None;
+    }
+    
     if original.len() != ciphered.len() {
         return Some(Err(CipherError::new(false, ciphered.to_string())));
     }
