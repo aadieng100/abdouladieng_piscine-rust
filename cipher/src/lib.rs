@@ -1,8 +1,8 @@
 
 #[derive(Debug, Clone, Eq, PartialEq)]
 pub struct CipherError {
-    validation: bool,
-    expected: String
+    pub validation: bool,
+    pub expected: String
 }
 impl CipherError {
     pub fn new(validation: bool, expected: String) -> CipherError {
@@ -14,12 +14,12 @@ impl CipherError {
 }
 pub fn cipher(original: &str, ciphered: &str) -> Option<Result<bool, CipherError>> {
     if original.len() != ciphered.len() {
-        return Some(Err(CipherError{validation: false, expected: ciphered.to_string()}));
+        return Some(Err(CipherError::new(false, ciphered.to_string())));
     }
 
     for (c1, c2) in original.chars().zip(ciphered.chars()) {
         if !is_cypher(c1, c2) {
-           return Some(Err(CipherError{validation: false, expected: ciphered.to_string()}));
+           return Some(Err(CipherError::new(false, ciphered.to_string())));
         }
     }
     Some(Ok(true))
