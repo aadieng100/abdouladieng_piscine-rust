@@ -1,12 +1,12 @@
 extern crate json;
 
 pub struct Food {
-    name: String,
-    calories: [String; 2],
-    proteins: f32,
-    fats: f32,
-    carbs: f32,
-    nbr_of_portions: f32,
+   pub name: String,
+   pub calories: [String; 2],
+   pub proteins: f32,
+   pub fats: f32,
+   pub carbs: f32,
+   pub nbr_of_portions: f32,
 }
 
 pub fn calculate_macros(foods: Vec<Food>) -> json::JsonValue {
