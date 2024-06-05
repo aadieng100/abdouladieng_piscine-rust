@@ -14,12 +14,12 @@ pub fn area_fit(
     a: usize,
     b: usize,
 ) -> bool {
-    let rect_area:f64 = rectangle_area(x, y);
+    let rect_area = rectangle_area(x, y);
     match objects {
-        Square => square_area(a) * times as f64 <= rect_area,
-        Circle => circle_area(a) * times as f64 <= rect_area,
-        Rectangle => rectangle_area(a, b) * times as f64 <= rect_area,
-        Triangle => triangle_area(a, b) * times as f64 <= rect_area,
+        Square => square_area(a) * times as f64 <= rect_area as f64,
+        Circle => circle_area(a) * times as f64 <= rect_area as f64,
+        Rectangle => rectangle_area(a, b) * times as f64 <= rect_area as f64,
+        Triangle => triangle_area(a, b) * times as f64 <= rect_area as f64,
     }
 }
 pub fn volume_fit(
@@ -32,12 +32,12 @@ pub fn volume_fit(
     b: usize,
     c: usize,
 ) -> bool {
-    let box_vol: f64 = parallelepiped_volume(x, y, z);
+    let box_vol = parallelepiped_volume(x, y, z);
     match objects {
-        Cube => cube_volume(a) * times as f64 <= box_vol,
-        Sphere => sphere_volume(a) * times as f64 <= box_vol,
-        Cone => cone_volume(a, b) * times as f64 <= box_vol,
-        Pyramid => triangular_pyramid_volume(a, b) * times as f64 <= box_vol,
-        Parallelepiped => parallelepiped_volume(a, b, c) * times as f64 <= box_vol,
+        Cube => cube_volume(a) * times as f64 <= box_vol as f64,
+        Sphere => sphere_volume(a) * times as f64 <= box_vol as f64,
+        Cone => cone_volume(a, b) * times as f64 <= box_vol as f64,
+        Pyramid => triangular_pyramid_volume(a, b) * times as f64 <= box_vol as f64,
+        Parallelepiped => parallelepiped_volume(a, b, c) * times as f64 <= box_vol as f64,
     }
 }
