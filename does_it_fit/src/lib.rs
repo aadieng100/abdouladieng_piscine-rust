@@ -1,10 +1,6 @@
 mod areas_volumes;
 
-use areas_volumes::{
-    circle_area, cone_volume, cube_volume, parallelepiped_volume, rectangle_area, sphere_volume,
-    square_area, triangle_area, triangular_pyramid_volume, GeometricalShapes,
-};
-// use does_it_fit::*;
+use areas_volumes::*;
 
 pub fn area_fit(
     x: usize,
