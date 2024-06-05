@@ -14,5 +14,5 @@ pub fn middle_day(year: i32) -> Option<wd> {
 
     let middle_date = NaiveDate::from_yo_opt(year, 183)?;
 
-    Some(middle_date.weekday())
+    Some(middle_date.weekday() as wd)
 }
