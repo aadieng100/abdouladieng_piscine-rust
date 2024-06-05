@@ -14,7 +14,7 @@ pub fn area_fit(
     a: usize,
     b: usize,
 ) -> bool {
-    let rect_area = rectangle_area(x, y);
+    let rect_area:f64 = rectangle_area(x, y);
     match objects {
         Square => square_area(a) * times as f64 <= rect_area,
         Circle => circle_area(a) * times as f64 <= rect_area,
@@ -32,7 +32,7 @@ pub fn volume_fit(
     b: usize,
     c: usize,
 ) -> bool {
-    let box_vol = parallelepiped_volume(x, y, z);
+    let box_vol: f64 = parallelepiped_volume(x, y, z);
     match objects {
         Cube => cube_volume(a) * times as f64 <= box_vol,
         Sphere => sphere_volume(a) * times as f64 <= box_vol,
