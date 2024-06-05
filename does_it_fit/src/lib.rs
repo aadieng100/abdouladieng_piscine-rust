@@ -1,5 +1,5 @@
 mod areas_volumes;
-use crate::areas_volumes::*;
+pub use crate::areas_volumes::*;
 
 
 pub fn area_fit(
