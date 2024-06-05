@@ -1,3 +1,4 @@
+#[derive(Debug, PartialEq, Eq)]
 pub enum GeometricalShapes {
 	Square,
 	Circle,
@@ -5,6 +6,7 @@ pub enum GeometricalShapes {
 	Triangle,
 }
 
+#[derive(Debug, PartialEq, Eq)]
 pub enum GeometricalVolumes {
 	Cube,
 	Sphere,
