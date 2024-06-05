@@ -33,7 +33,7 @@ pub fn volume_fit(
         GeometricalVolumes::Cube => (cube_volume(a) as f64 * times as f64) <= box_vol as f64,
         GeometricalVolumes::Sphere => (sphere_volume(a) * times as f64)  <= box_vol as f64,
         GeometricalVolumes::Cone => (cone_volume(a, b) * times as f64)  <= box_vol as f64,
-        GeometricalVolumes::Pyramid => (triangular_pyramid_volume(a, b) * times as f64)  <= box_vol as f64,
+        GeometricalVolumes::Pyramid => (triangular_pyramid_volume(a as f64, b) * times as f64)  <= box_vol as f64,
         GeometricalVolumes::Parallelepiped => (parallelepiped_volume(a, b, c) as f64 * times as f64 )<= box_vol as f64,
     }
 }
