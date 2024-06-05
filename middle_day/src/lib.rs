@@ -1,6 +1,6 @@
-extern crate chrono;
+use chrono::*;
 
-use chrono::{Datelike, NaiveDate, Weekday as wd};
+pub type wd = Weekday;
 
 pub fn middle_day(year: i32) -> Option<wd> {
     if year < 1 {
@@ -14,5 +14,5 @@ pub fn middle_day(year: i32) -> Option<wd> {
 
     let middle_date = NaiveDate::from_yo_opt(year, 183)?;
 
-    Some(middle_date.weekday() as wd)
+    Some(middle_date.weekday())
 }
