@@ -26,7 +26,7 @@ impl TodoList {
             return Err(Box::new(ParseErr::Empty));
         }
 
-        let parsed = parse(&content).map_err(|e| Box::new(ParseErr::Malformed(Box::new(e))))?;
+        let parsed = parse(&content).map_err(|e| Box::new(ParseErr::Malformed(Box::new(e) as Box<dyn Error>)))?;
 
         let todo_list = TodoList::from_json(parsed)?;
 
