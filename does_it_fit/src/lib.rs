@@ -1,10 +1,6 @@
 mod areas_volumes;
+use crate::areas_volumes::*;
 
-use areas_volumes::*;
-
-use areas_volumes::GeometricalShapes;
-
-use areas_volumes::GeometricalVolumes;
 
 pub fn area_fit(
     x: usize,
