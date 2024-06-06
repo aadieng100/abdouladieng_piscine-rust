@@ -9,3 +9,22 @@ pub fn talking(text: &str) -> &str {
         _ => "Interesting"
     }
 }
+
+// pub fn talking(text: &str) -> &str {
+//     println!("{}", text);
+//     let trimmed_text = text.trim();
+
+//     if trimmed_text.is_empty() {
+//         "Just say something!"
+//     } else if trimmed_text.to_lowercase() == trimmed_text.to_uppercase() && trimmed_text.ends_with('?') {
+//         "Sure."
+//     } else if trimmed_text == trimmed_text.to_uppercase() && trimmed_text.ends_with('?') {
+//         "Quiet, I am thinking!"
+//     } else if trimmed_text == trimmed_text.to_uppercase() {
+//         "There is no need to yell, calm down!"
+//     } else if trimmed_text.ends_with('?') {
+//         "Sure."
+//     } else {
+//         "Interesting"
+//     }
+// }
