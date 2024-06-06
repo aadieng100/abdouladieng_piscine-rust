@@ -11,5 +11,5 @@ pub fn score(word: &str) -> u64 {
             _ => 0,
         }
     };
-    word.chars().map(letter_value).count() as u64
+    word.to_uppercase().chars().map(letter_value).sum()
 }
