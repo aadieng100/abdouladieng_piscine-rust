@@ -16,3 +16,4 @@ fn rotate_char(c: char, k: i8) -> char {
         c
     }
 }
+
