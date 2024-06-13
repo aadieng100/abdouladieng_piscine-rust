@@ -25,7 +25,6 @@ impl<T> List<T> {
     pub fn pop(&mut self) {
         self.head.take().map(|node|{
             self.head = node.next.map(|next| *next);
-            node.value
         });
     }
 
