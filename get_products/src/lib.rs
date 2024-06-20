@@ -1,0 +1,47 @@
+pub fn get_products(arr: Vec<usize>) -> Vec<usize> {
+    let n = arr.len();
+    if n <= 1 {
+        return vec![];
+    }
+
+    
+    let mut result = vec![1; n];
+    let mut prefix = 1;
+    for i in 0..n {
+        result[i] = prefix;
+        prefix *= arr[i];
+    }
+    
+    let mut suffix = 1;
+    for i in (0..n).rev() {
+        result[i] *= suffix;
+        suffix *= arr[i];
+    }
+    
+    result
+}
+
+// pub fn get_products(arr: Vec<usize>) -> Vec<usize> {
+//     if arr.len() <= 1 {
+//         return vec![];
+//     }
+
+//     let n = arr.len();
+//     let mut prefix_products = vec![1; n];
+//     let mut suffix_products = vec![1; n];
+//     let mut result = vec![0; n];
+
+//     for i in 1..n {
+//         prefix_products[i] = prefix_products[i - 1] * arr[i - 1];
+//     }
+
+//     for i in (0..n-1).rev() {
+//         suffix_products[i] = suffix_products[i + 1] * arr[i + 1];
+//     }
+
+//     for i in 0..n {
+//         result[i] = prefix_products[i] * suffix_products[i];
+//     }
+
+//     result
+// }
