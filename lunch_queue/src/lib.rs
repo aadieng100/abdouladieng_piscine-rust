@@ -20,11 +20,7 @@ impl Queue {
         let new_queue = Box::new(Person {
             discount,
             name,
-            next: if let Some(elem) = self.node.take() {
-                Some(elem)
-            } else {
-                None
-            },
+            next: self.node.take()
         });
         self.node = Some(new_queue)
     }
